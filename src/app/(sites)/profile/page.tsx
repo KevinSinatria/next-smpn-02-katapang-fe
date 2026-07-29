@@ -1,11 +1,10 @@
-
+// export const dynamic = 'force-dynamic';
 import KepalaSekolahSection from "@/components/_components/KepalaSekolahSection";
 import VisiMisiSection from "@/components/_components/VisiMisiSection";
 import IdentitasSection from "@/components/profile/IdentitasSection";
 import SejarahSection from "@/components/profile/SejarahSection";
 import { Metadata } from "next";
 import Image from "next/image";
-
 
 export const metadata: Metadata = {
   title: "Profile - SMPN 2 Katapang",
@@ -38,7 +37,7 @@ export default function Profile() {
             <SejarahSection />
           </div>
           <div id="visimisi">
-            <VisiMisiSection/>
+            <VisiMisiSection />
           </div>
           <div id="identitas" className="md:p-5 p-1">
             <IdentitasSection />

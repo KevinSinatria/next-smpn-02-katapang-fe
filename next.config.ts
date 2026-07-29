@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
   },
   output: "standalone",
   // Transpiles ESM dependencies that use require()
-  transpilePackages: ["@exodus/bytes", "html-encoding-sniffer", "jsdom"],
+  transpilePackages: ["@exodus/bytes", "html-encoding-sniffer"],
 
   // Forces Node.js to load jsdom natively without Next.js bundling
   serverExternalPackages: ["jsdom"],
