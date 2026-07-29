@@ -2,7 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Calendar, UserCircle, Tag } from "lucide-react";
 import ListCategori from "@/components/Artikel/ListCategori";
-import EditorJsRenderer from '../../../../components/EditorJsRenderer';
+import EditorJsRenderer from "../../../../components/EditorJsRenderer";
 
 type Artikel = {
   id: number;
@@ -17,17 +17,18 @@ type Artikel = {
   updated_at: string;
 };
 
-type PageProps = {
-  params: {
-    slug: string;
-  };
-};
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
 
 async function getArtikelBySlug(slug: string): Promise<Artikel | null> {
   try {
-    const res = await fetch(`https://api.smpn2katapang.sch.id/articles/${slug}`, {
-      cache: "no-store",
-    });
+    const res = await fetch(
+      `https://api.smpn2katapang.sch.id/articles/${slug}`,
+      {
+        cache: "no-store",
+      },
+    );
 
     if (!res.ok) {
       return null;
@@ -40,7 +41,6 @@ async function getArtikelBySlug(slug: string): Promise<Artikel | null> {
     return null;
   }
 }
-
 
 export default async function ArtikelDetail({ params }: PageProps) {
   const { slug } = await params;
@@ -79,15 +79,15 @@ export default async function ArtikelDetail({ params }: PageProps) {
           <Image
             src={artikel.thumbnail_url}
             alt={artikel.title}
-            fill 
-            className="object-cover" 
+            fill
+            className="object-cover"
             priority
           />
         </div>
 
-      <article>
-        <EditorJsRenderer data={JSON.parse(artikel.content)} />
-      </article>
+        <article>
+          <EditorJsRenderer data={JSON.parse(artikel.content)} />
+        </article>
       </div>
       <div className="w-full lg:w-1/3 lg:max-w-sm mt-12 lg:mt-0">
         <div className="w-full p-5 border-t-4 lg:border-t-0 lg:border-l-4 border-gray-500/70">

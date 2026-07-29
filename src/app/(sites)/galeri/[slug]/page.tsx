@@ -20,9 +20,7 @@ type AlbumData = {
 
 // Tipe untuk props yang diterima oleh halaman ini
 type PageProps = {
-  params: {
-    slug: string;
-  };
+  params: Promise<{ slug: string }>;
 };
 
 // --- FUNGSI PENGAMBILAN DATA ---
@@ -50,7 +48,8 @@ async function getAlbumDetail(slug: string): Promise<AlbumData | null> {
 // Komponen utama (Server Component) dengan props yang sudah diberi tipe
 export default async function GaleriSlugPage({ params }: PageProps) {
   // Ambil data langsung di server
-  const albumData = await getAlbumDetail(params.slug);
+  const { slug } = await params;
+  const albumData = await getAlbumDetail(slug);
 
   // Jika album tidak ditemukan, tampilkan pesan
   if (!albumData) {
