@@ -2,14 +2,18 @@
 import React from "react";
 import styles from "./EditorJsRenderer.module.css";
 import Image from "next/image";
+import DOMPurify from "dompurify";
 // Hapus 'import Image from "next/image"' jika tidak digunakan di renderer ini,
 // atau pastikan Anda punya renderer yang menggunakannya.
 
 const sanitize = (html) => {
-  if (typeof window === "undefined") return html;
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const purify = require("dompurify");
-  return purify.sanitize(html);
+  if (!html) return "";
+  // Cek jika sedang berjalan di browser (Client-side)
+  if (typeof window !== "undefined") {
+    return DOMPurify.sanitize(html);
+  }
+  // Fallback saat prerendering di server
+  return html;
 };
 
 const renderListItems = (items, listStyle) => {
@@ -81,9 +85,7 @@ const blockRenderers = {
           alt={caption || "Gambar dari konten"}
         />
         {caption && (
-          <figcaption
-            dangerouslySetInnerHTML={{ __html: sanitize(caption) }}
-          />
+          <figcaption dangerouslySetInnerHTML={{ __html: sanitize(caption) }} />
         )}
       </figure>
     );
@@ -157,9 +159,7 @@ const blockRenderers = {
           />
         </div>
         {caption && (
-          <figcaption
-            dangerouslySetInnerHTML={{ __html: sanitize(caption) }}
-          />
+          <figcaption dangerouslySetInnerHTML={{ __html: sanitize(caption) }} />
         )}
       </figure>
     );
