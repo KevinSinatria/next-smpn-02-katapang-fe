@@ -95,7 +95,7 @@ export default function CarouselHero() {
           ))}
         </CarouselContent>
         {/* <CarouselPrevious />
-      <CarouselNext /> */}
+        <CarouselNext /> */}
         <div className="absolute z-30 flex flex-col justify-center items-center lg:w-25 lg:h-25 w-20 h-20 mr-5 bg-white border-3 border-[#67866B] lg:top-20 sm:top-4 top-0 -right-3 rotate-15 rounded-2xl ">
           <h1 className="text-[#4D6450] font-bold text-sm lg:text-3xl">
             <CountUp
