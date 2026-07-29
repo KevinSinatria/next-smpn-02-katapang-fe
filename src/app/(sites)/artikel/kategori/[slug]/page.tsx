@@ -101,7 +101,7 @@ export default function ArtikelCategoryPage({ params }: PageProps) {
         </p>
       </div>
 
-      <div className="container mx-auto px-4 lg:px-8 mt-20 flex flex-col lg:flex-row lg:gap-12">
+      <div className="container mx-auto px-4 lg:px-8 sm:mt-10 lg:mt-30  flex flex-col lg:flex-row lg:gap-12">
         <div className="w-full lg:w-2/3">
           {isLoading ? (
             <div className="text-center py-10 bg-white/90 rounded-lg shadow-md">
