@@ -1,14 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
 import CurvedLoop from "../CurvedLoop";
 export default function TitleSambutan() {
-   const [scrolled, setScrolled] = useState(0);
-  
-    useEffect(() => {
-      const handleScroll = () => setScrolled(window.scrollY );
-      window.addEventListener("scroll", handleScroll);
-      return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
   
   return (
     <div className="relative flex justify-center items-center w-full z-0 p-4">

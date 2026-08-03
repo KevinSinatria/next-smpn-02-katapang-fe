@@ -1,5 +1,4 @@
 import Image from "next/image";
-import SplitText from "./SplitText";
 
 export default function TitleGaleri() {
   return (
