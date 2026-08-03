@@ -1,16 +1,19 @@
-"use client";
 import Image from "next/image";
-import { Card, CardContent } from "./ui/card";
-import { Carousel, CarouselContent, CarouselItem } from "./ui/carousel";
-import CountUp from "./CountUp";
-import { useEffect, useState } from "react";
+import { Carousel } from "./ui/carousel";
+import CarouselHeroStats from "./CarouselHeroStats";
+
 type State = {
   students: number;
   teachers: number;
   classes: number;
 };
 
-// Fungsi fetch data sudah benar
+type HeadMasters = {
+  name: string;
+  image_url: string;
+  welcoming_sentence: string;
+};
+
 async function getDataState(): Promise<State[]> {
   try {
     const res = await fetch("https://api.smpn2katapang.sch.id/school-stats", {
@@ -30,113 +33,65 @@ async function getDataState(): Promise<State[]> {
   }
 }
 
-export default function CarouselHero() {
-  // 3. State untuk menampung data dari API
-  const [students, setStudents] = useState(0);
-  const [teachers, setTeachers] = useState(0);
-  const [classes, setClasses] = useState(0); // 4. Gunakan useEffect untuk mengambil data saat komponen dimuat (client-side)
+async function GetHeadmasters(): Promise<HeadMasters | null> {
+  try {
+    const res = await fetch(
+      "https://api.smpn2katapang.sch.id/headmasters/current"
+    );
 
-  useEffect(() => {
-    const fetchStats = async () => {
-      const dataArray = await getDataState();
-      // 5. Cek jika data ada dan ambil item pertama [0]
-      if (dataArray && dataArray.length > 0) {
-        const stats = dataArray[0];
-        setStudents(stats.students);
-        setTeachers(stats.teachers);
-        setClasses(stats.classes);
-      }
-    };
+    if (!res.ok) {
+      console.error("Gagal mengambil data headmaster:", res.statusText);
+      return null;
+    }
 
-    fetchStats();
-  }, []); // [] berarti useEffect hanya berjalan sekali saat mount
+    const responseJson = await res.json();
+    return responseJson.data || null;
+  } catch (error) {
+    console.error("Terjadi error di GetHeadmasters:", error);
+    return null;
+  }
+}
 
-  const cardHero = [
-    {
-      image: "/BuAiCarousell.webp",
-      alt: "Rasio Hero Card",
-    },
-    {
-      image: "/kepalaSekolah.webp",
-      alt: "Rijal",
-    },
-    {
-      image: "/cardHero/rijal.png",
-      alt: "Rasio Hero Card",
-    },
-    {
-      image: "/cardHero/rasioHeroCard.png",
-      alt: "Rasio Hero Card",
-    },
-    {
-      image: "/cardHero/rasioHeroCard.png",
-      alt: "Rasio Hero Card",
-    },
-  ];
+export default async function CarouselHero() {
+  const [statsArray, headmaster] = await Promise.all([
+    getDataState(),
+    GetHeadmasters(),
+  ]);
+
+  const stats: State = statsArray[0] ?? {
+    students: 0,
+    teachers: 0,
+    classes: 0,
+  };
+
+  if (!headmaster) {
+    return (
+      <div className="w-full min-h-screen flex items-center justify-center">
+        Data Kepala Sekolah tidak dapat dimuat.
+      </div>
+    );
+  }
+
   return (
     <div className="relative z-20 flex justify-center items-center lg:mt-15 ">
       <Carousel className=" relative z-20 lg:w-90 md:w-90 sm:w-80 w-80 sm:ml-5">
-        <CarouselContent>
-          {cardHero.map((item, index) => (
-            <CarouselItem key={index}>
-              <div className="p-1 ">
-                <Card>
-                  <CardContent className="flex items-center justify-center sm:w-90 lg:h-150 md:h-100 h-auto">
-                    <Image
-                      src={item.image}
-                      width={600}
-                      height={600}
-                      alt={item.alt}
-                    />
-                  </CardContent>
-                </Card>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
+        <div className="flex items-center justify-center sm:w-90 lg:h-150 md:h-100 h-auto ">
+          
+            <Image
+              src={headmaster.image_url}
+              alt={`Foto ${headmaster.name}`}
+              width={1200}
+              height={1200}
+              className="w-full h-auto object-contain rounded-lg hidden lg:block"
+            />
+        </div>
         {/* <CarouselPrevious />
         <CarouselNext /> */}
-        <div className="absolute z-30 flex flex-col justify-center items-center lg:w-25 lg:h-25 w-20 h-20 mr-5 bg-white border-3 border-[#67866B] lg:top-20 sm:top-4 top-0 -right-3 rotate-15 rounded-2xl ">
-          <h1 className="text-[#4D6450] font-bold text-sm lg:text-3xl">
-            <CountUp
-              from={0}
-              to={students}
-              separator=","
-              direction="up"
-              duration={0.4}
-              className="count-up-text"
-            />
-          </h1>
-          <h1 className="text-[#4D6450] font-bold lg:text-sm">SISWA</h1>
-        </div>
-        <div className="absolute z-30 lg:w-25 lg:h-25 w-20 h-20 flex flex-col justify-center items-center mr-5 bg-white border-3 border-[#67866B] lg:top-64 sm:top-40 top-30 -right-6 -rotate-15 rounded-2xl ">
-          {" "}
-          <h1 className="text-[#4D6450] font-bold text-sm lg:text-3xl">
-            <CountUp
-              from={0}
-              to={teachers}
-              separator=","
-              direction="up"
-              duration={1}
-              className="count-up-text"
-            />
-          </h1>
-          <h1 className="text-[#4D6450] font-bold lg:text-sm">GURU</h1>
-        </div>
-        <div className="absolute z-30 lg:w-25 lg:h-25 w-20 h-20 text-center mr-5 flex flex-col justify-center items-center bg-white border-3 border-[#67866B] lg:top-107 sm:top-80 top-60 -right-7 rotate-10 rounded-2xl ">
-          {" "}
-          <h1 className="text-[#4D6450] font-bold text-sm lg:text-3xl">
-            <CountUp
-              from={0}
-              to={classes}
-              separator=","
-              direction="up"
-              duration={1}
-              className="count-up-text"
-            />
-          </h1>
-          <h1 className="text-[#4D6450] font-bold lg:text-sm">Ruang Kelas</h1>
-        </div>
+        <CarouselHeroStats
+          students={stats.students}
+          teachers={stats.teachers}
+          classes={stats.classes}
+        />
       </Carousel>
     </div>
   );
