@@ -10,6 +10,7 @@ type Album = {
   name: string;
   description: string;
   slug: string;
+  photo_count: number;
 };
 
 // Fungsi untuk mengambil data album di server menggunakan fetch
