@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { getAcademicYear } from "@/lib/academic-year";
 
 export default function KurikulumPage() {
+  const { tahunAwal, tahunAkhir } = getAcademicYear();
   return (
     <section className="relative w-full min-h-screen bg-[#5E8964]/90 border-4 border-[#FB9B64]/50 rounded-2xl mt-10 shadow-xl overflow-hidden">
       {/* Dekorasi latar */}
@@ -99,7 +101,7 @@ export default function KurikulumPage() {
 
           <section className="mt-10 text-white">
             <h2 className="text-2xl md:text-3xl font-bold text-[#FB9B64] mb-4 border-b-2 border-gray-300 inline-block pb-1">
-              Target dan Capaian Kurikulum merdeka tahun ajaran 2025/2026
+              Target dan Capaian Kurikulum merdeka tahun ajaran {tahunAwal}/{tahunAkhir}
             </h2>
 
             <p className="text-justify text-base md:text-lg leading-relaxed mb-5">
