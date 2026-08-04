@@ -38,8 +38,10 @@ async function getUpcomingEvents(): Promise<ApiEvent[]> {
         startDate: new Date(event.start),
         endDate: new Date(event.end),
       }))
+      // Buang agenda yang sudah lewat
+      .filter((event) => event.startDate.getTime() >= today.getTime())
       // Urutkan: Acara yang paling dekat akan muncul di atas
-      .sort((a, b) => b.startDate.getTime() - a.startDate.getTime());
+      .sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
 
     // Kembalikan 3 acara terdekat
     return upcoming;
