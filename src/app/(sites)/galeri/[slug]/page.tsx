@@ -1,6 +1,7 @@
 // app/galeri/[slug]/page.tsx  // Ubah ekstensi file menjadi .tsx
 
 import GallerySlugClient from "@/components/GallerySlugClient";
+export const dynamic = 'force-dynamic'
 
 // --- TYPES ---
 // Mendefinisikan struktur data yang kita harapkan dari API

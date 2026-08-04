@@ -2,6 +2,7 @@
 
 import AlbumCard from "@/components/AlbumCard";
 import Image from "next/image";
+export const dynamic = 'force-dynamic'
 
 // Definisikan tipe data di sini (atau impor dari file terpusat)
 type Album = {
